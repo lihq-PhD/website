@@ -187,6 +187,25 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
   font-size: .875rem;
 }
 
+.footer-actions { display: flex; align-items: center; gap: 1rem; }
+.site-qr {
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  text-align: center;
+  text-decoration: none;
+}
+.site-qr img { display: block; width: 99px; height: auto; }
+
+@media (min-width: 87rem) {
+  .site-qr {
+    position: fixed;
+    right: .75rem;
+    bottom: .75rem;
+    z-index: 1;
+  }
+}
+
 @media (max-width: 60rem) {
   .container { width: calc(100% - 4rem); }
   .introduction { grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); }
@@ -325,7 +344,13 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
   </main>
   <footer class="container footer">
     <span>李昊谦</span>
-    <a href="#top">返回页首</a>
+    <div class="footer-actions">
+      <a href="#top">返回页首</a>
+      <a class="site-qr" href="https://lihq-enso.group/">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQAAAACh4MLwAAABLklEQVR42u2YsW1DMQxEn0IDLvk3UjbISEFGygb0QAb4exqXQrbTJE2KgMVnJ7EhyLvjSUP8HLcXfosjc2T+mkFaiJt4WE5LAJOqR20mKaclkiznuqkmHd3HCW7bHBsFY7x2m3b5B1xOjfD2XcvJ0f7WjiWugtrfbxsFUvSp7TbG2Dgn5+TEZYzRR0PukZTH89RGQ2JpmiXlsuykb4kUeJhigU3NtLc8CsqFq0/fCkzCQwo121lKLGcxH/Nt1DdcpniywBR98AazoJjKuy3pxtMHKShmp9omTFPgASzIVae9ACinPehQvXyvcNkqr423XDBjH8VljbWRf9s3u4J/nq8bA4Pq9srZ3/GAWcv9ttEQy1keiwsN31lrZxW08khPnj4a2ISn4/irOTL/mPkCMwgtoFK/s5YAAAAASUVORK5CYII=" width="198" height="198" alt="">
+        <span>扫码访问主页</span>
+      </a>
+    </div>
   </footer>
 </body>
 </html>

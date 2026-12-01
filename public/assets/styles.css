@@ -177,6 +177,25 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
   font-size: .875rem;
 }
 
+.footer-actions { display: flex; align-items: center; gap: 1rem; }
+.site-qr {
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  text-align: center;
+  text-decoration: none;
+}
+.site-qr img { display: block; width: 99px; height: auto; }
+
+@media (min-width: 87rem) {
+  .site-qr {
+    position: fixed;
+    right: .75rem;
+    bottom: .75rem;
+    z-index: 1;
+  }
+}
+
 @media (max-width: 60rem) {
   .container { width: calc(100% - 4rem); }
   .introduction { grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); }
