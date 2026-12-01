@@ -1,5 +1,5 @@
 {
   "installCommand": "true",
-  "buildCommand": "true",
+  "buildCommand": "node scripts/build-enso-catalog.mjs",
   "outputDirectory": "./public"
 }

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按起报年月查询FGOALS-g3-CFS1.0的Niño3.4月尺度集合预测。">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>ENSO实时预测查询 · FGOALS-g3-CFS1.0</title>
+  <link rel="icon" href="./assets/favicon-smile.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/enso-forecast.css">
+  <script defer src="./assets/vendor/jszip.min.js"></script>
+  <script defer src="./assets/forecast-data.js"></script>
+  <script defer src="./assets/enso-forecast.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="wordmark forecast-wordmark" href="./index.html#system" lang="en">FGOALS-g3-CFS1.0</a>
+      <nav class="navigation" aria-label="站点导航">
+        <a href="./index.html#system">返回预测系统简介</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container forecast-page" id="main">
+    <div class="forecast-intro">
+      <h1>ENSO实时预测查询</h1>
+      <p>按起报年月查看 Niño3.4 指数。图中显示起报前 7 个月的观测与从起报月开始的 13 个月集合预测。</p>
+    </div>
+
+    <form class="forecast-query" id="forecast-query">
+      <div class="query-field">
+        <label for="forecast-year">起报年份</label>
+        <input id="forecast-year" name="year" type="number" min="1901" max="9998" step="1" value="2000" required>
+      </div>
+      <div class="query-field">
+        <label for="forecast-month">起报月份</label>
+        <select id="forecast-month" name="month">
+          <option value="01">1 月</option><option value="02">2 月</option>
+          <option value="03">3 月</option><option value="04">4 月</option>
+          <option value="05">5 月</option><option value="06">6 月</option>
+          <option value="07">7 月</option><option value="08">8 月</option>
+          <option value="09">9 月</option><option value="10">10 月</option>
+          <option value="11">11 月</option><option value="12">12 月</option>
+        </select>
+      </div>
+      <button type="submit">查询预测</button>
+    </form>
+    <p class="forecast-status" id="forecast-status" role="status">正在读取预测数据…</p>
+    <noscript><p>启用 JavaScript 后可查询预测和读取表格。</p></noscript>
+
+    <section class="forecast-result" id="forecast-result" aria-labelledby="forecast-title" hidden>
+      <div class="forecast-result-heading">
+        <h2 id="forecast-title">Niño3.4 指数预测</h2>
+        <p id="forecast-count"></p>
+      </div>
+      <ul class="forecast-legend" aria-label="图例">
+        <li><span class="legend-observed" aria-hidden="true"></span>观测</li>
+        <li><span class="legend-member" aria-hidden="true"></span>集合成员</li>
+        <li><span class="legend-mean" aria-hidden="true"></span>集合平均</li>
+      </ul>
+      <div class="forecast-scroll" role="region" aria-label="Niño3.4 时间序列图，可横向滚动" tabindex="0">
+        <canvas id="forecast-chart" width="1000" height="410" role="img" aria-labelledby="forecast-title" aria-describedby="forecast-count">
+          图表对应的数值可在下方的月度数据表查看。
+        </canvas>
+      </div>
+      <details class="forecast-values" id="forecast-values">
+        <summary>查看月度数据</summary>
+        <div class="forecast-scroll" role="region" aria-label="月度数据表，可横向滚动" tabindex="0">
+          <table id="forecast-table" aria-label="各月Niño3.4观测及集合预测数值，单位 °C"></table>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

@@ -10,9 +10,22 @@
 
 论文按正式卷期年份倒序排列，采用APA第7版期刊论文格式。
 
+## ENSO实时预测数据
+
+从首页的FGOALS-g3-CFS1.0板块进入查询页。页面默认显示数据目录中起报年月最新的一期。每次查询从起报月算作第1个预测月，集合平均由所有成员按月等权计算。目录没有预测表时，页面显示2000年1月的演示曲线。
+
+将CSV或Excel（.xlsx）表格放到 `public/data/enso/`。预测文件以 `YYYY-MM.csv` 或 `YYYY-MM.xlsx` 命名，例如 `2000-01.csv`。共用观测表命名为 `observations.csv` 或 `observations.xlsx`。Excel读取第一张工作表，CSV请保存为UTF-8。
+
+| 数据表 | 格式 |
+| --- | --- |
+| 集合预测表 | 表头为 `member,lead01,lead02,…,lead13`，每行是一个成员名和13个预测值。也可以按实际时间使用 `YYYY-MM` 列名，从起报月依次排到第13个预测月。用实际月份作 Excel 表头时，将表头单元格设为文本。 |
+| 观测表 | 表头为 `month,nino34`，每行是一个 `YYYY-MM` 和对应的观测值。每个月只出现一次。两类表格中的Niño3.4数值均用°C，数值单元格只填数字。 |
+
+本地预览时，在仓库根目录运行 `python -m http.server 8765 --bind 127.0.0.1 --directory public`，再打开 `http://127.0.0.1:8765/enso-forecast.html`。新增或替换数据表后刷新查询页即可。EdgeOne部署时会扫描数据文件并生成 `catalog.json`，访客可以按起报年月查询随网站发布的表格。
+
 ## 部署到 EdgeOne Pages
 
-将 `public/` 和 `edgeone.json` 提交到 GitHub 仓库根目录。EdgeOne Pages 导入仓库时，根目录使用 `./`，选择无框架或通用预设。项目配置指定 `./public` 为输出目录，安装和构建命令均为 `true`，网页无需构建。
+将 `public/`、`scripts/` 和 `edgeone.json` 提交到 GitHub 仓库根目录。EdgeOne Pages 导入仓库时，根目录使用 `./`，选择无框架或通用预设。构建命令由 `edgeone.json` 指定，用于生成预测数据目录，输出目录为 `./public`。
 
 ## 地图来源
 
