@@ -78,13 +78,15 @@ section[id] { scroll-margin-top: 1.25rem; }
   font: 500 clamp(1.3rem, 2.5vw, 1.9rem)/1.15 var(--serif);
 }
 .profile-role { margin-top: 1rem; font-weight: 650; color: var(--accent); }
+.profile-contact { margin-top: .35rem; color: var(--accent); }
 .research-interests { margin-top: 1.45rem; }
 .profile .research-interests h2 {
   margin-bottom: .4rem;
-  font: 750 .95rem/1.45 "Aptos", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font: 750 1.125rem/1.45 "Aptos", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   letter-spacing: 0;
 }
 .research-interests p { color: var(--muted); }
+.profile-contact, .research-interests p { font-size: 1.125rem; }
 .model-list {
   display: flex;
   flex-wrap: wrap;

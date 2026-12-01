@@ -6,6 +6,7 @@
   <meta name="description" content="李昊谦的科研主页。南京信息工程大学在读博士研究生，研究方向为ENSO预测、短期气候预测和数值模式的开发与应用。">
   <meta name="theme-color" content="#f7f6ef">
   <title>李昊谦 · 科研主页</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAO0SURBVFhH1VdZSFRRGPbRx16iCGJqdBbHBNMWwRDRLLGyLMSkshKpkB56CHTGbUbNDCMwQiKfbJUKSSgbnRlnUdQWtYUIzDQJ27TGJTUb4jTf8d5Rx3PnjnZ96Ifv5cx3/u38y52A/06adLIok3a93mZQttsM6u65wLkpNyiRo0on1iLZCrfBa5YCxWhbeZjz/a3tZNh4gPwwp84Dzp9einCadEEum15573GObB2nYuliLVCUu5U5+2sTXdMdRwl5eUIUf7qyyOCDPcRRHOKE4+4AAjl1/guNulj15N3N+CnX80ymITHAEThuN6h7rGdlqznV4oLUOUo1b4ca9k+zFC8WY/Z04igJ+dyok4VzJoQFkcM4LrGULRV4vpYSzTfRukDapYrcGz9bDqEu+hAkZ26+uFvpcu/thCnWZakwWJ/826FXGzmTs4IisRlUoygc1kUp0XoudGRBPaBdULGsCzw676SQ6We+HeypTyPZKRpScjJSkPv1UQqx65XNnGlaeIGWQsWYULtBUVqcnESpVpKEiDVk2J7B5AEFmRspD2iv2cvkAM165YSnNTE+McFYROBhZaJHKVBjiGXygJRtMr94b6qjJ5p08lPUgeYiRdXA3UQmEUDEMWGrPIpf309l8oALp7f4xZv3DFgsmO0sIo8PDemkOj/GZ1qB8bbjpLYsjtYL63ceaElroWKQOmAtUvVJPXjEgHoz5wdPUgew5fxdNFLCpJMT6gBSgZSwSMsFzBusbeoAPiawz1lEHnhb1rkQ0Lq+ZsZk2xHSXKgYog5YC5U1H+uSmEQoydgZTLtArLB4fDIfpu2IO0IzA0WP4qcONOrkx15djRpnEQG+tzGEoJzF4QGHs3YrPa0oxO+9Ee+y5MlLqQPYTpZ8xS8WEUA/83Ng19a1pO5igiAPY5g3jnZk8YAF+wBDAcOBRQa8pyGyciZtA50NmPtzowYwkll6ALQ8Wp8zPSPwBl6xLvDAovE25A1fGeLRVblpxKgN2seZnhWxLPBoqkoiVTnRNN2oC377IeVi3cKMnhdsJ0dp6ABahHX5X4Hp11oW+sWolak5kwuFPsX5sOHl+DDprIz8bjGoUjlTwmIrUiXDCanGMyKHcffAy+ZMiAsygU9psQkpBrw50u5X5N4y852o7u6oCHcudluijl5c2TyKgvP55v6IKS8oFoocJZrRnutxLmSFVSM476/dQfD/EXO+USs/yKmQRhCJSSvPpf+E3ZsM63QucG7Ol1fgHzR3RUQCAv4CmrHXr6Asg70AAAAASUVORK5CYII=" type="image/png" sizes="32x32">
   <style>
 :root {
   --paper: #f7f6ef;
@@ -87,13 +88,15 @@ section[id] { scroll-margin-top: 1.25rem; }
   font: 500 clamp(1.3rem, 2.5vw, 1.9rem)/1.15 var(--serif);
 }
 .profile-role { margin-top: 1rem; font-weight: 650; color: var(--accent); }
+.profile-contact { margin-top: .35rem; color: var(--accent); }
 .research-interests { margin-top: 1.45rem; }
 .profile .research-interests h2 {
   margin-bottom: .4rem;
-  font: 750 .95rem/1.45 "Aptos", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font: 750 1.125rem/1.45 "Aptos", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   letter-spacing: 0;
 }
 .research-interests p { color: var(--muted); }
+.profile-contact, .research-interests p { font-size: 1.125rem; }
 .model-list {
   display: flex;
   flex-wrap: wrap;
@@ -220,7 +223,7 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
       <nav class="navigation" aria-label="主页栏目">
         <a href="#about">个人简介</a>
         <a href="#education">教育经历</a>
-        <a href="#works">已发表论文</a>
+        <a href="#works">论文发表</a>
         <a href="#projects">科研项目</a>
         <a href="#system"><span lang="en">FGOALS-g3-CFS1.0</span></a>
       </nav>
@@ -232,6 +235,7 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
         <h1 id="name">李昊谦</h1>
         <p class="profile-english" lang="en">Haoqian Li</p>
         <p class="profile-role">南京信息工程大学 · 博士研究生（在读）</p>
+        <p class="profile-contact">邮箱：<a href="mailto:lihq_enso@163.com">lihq_enso@163.com</a></p>
         <div class="research-interests">
           <h2>研究方向</h2>
           <p>ENSO预测、短期气候预测、数值模式的开发与应用</p>
@@ -269,12 +273,15 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
     <section class="works" id="works" aria-labelledby="works-title">
       <div class="container works-layout">
         <header class="works-heading">
-          <h2 id="works-title">已发表论文</h2>
+          <h2 id="works-title">论文发表</h2>
         </header>
         <div class="work-list">
           <section class="publication-group" aria-labelledby="papers-2026">
             <h3 id="papers-2026">2026</h3>
             <ul class="publication-list" lang="en">
+              <li lang="zh-CN">
+                <p>陈林、洪玉涛、<strong>李昊谦</strong>、周旋、孙明、容新尧、苏京志、刘波、马利斌、彭珂、张荣华（2026）。天气-气候一体化模式无缝隙预报流程及其评估体系的构建。<i>大气科学学报</i>，<i>49</i>（1），196–207。<a href="https://doi.org/10.13878/j.cnki.dqkxxb.20251201001">https://doi.org/10.13878/j.cnki.dqkxxb.20251201001</a></p>
+              </li>
               <li>
                 <p>Jiang, Y., Chen, L., <strong>Li, H.</strong>, &amp; Zhu, Y. (2026). Parametric sensitivity analysis of East Asian summer-mean precipitation simulations by perturbed parameter ensemble experiments in CAM6. <i>Atmospheric and Oceanic Science Letters</i>, <i>19</i>(2), Article 100667. <a href="https://doi.org/10.1016/j.aosl.2025.100667">https://doi.org/10.1016/j.aosl.2025.100667</a></p>
               </li>
