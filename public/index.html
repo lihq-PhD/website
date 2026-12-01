@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zihua Zhi 的科研主页。研究方向包括 ENSO 季节预测、海洋初始化与概率订正。">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>Zihua Zhi · ENSO与季节预测</title>
+  <link rel="icon" href="./assets/monogram.png" type="image/png">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="wordmark" href="#top" aria-label="Zihua Zhi，返回页首">
+        <span class="monogram" aria-hidden="true">ZZ</span>
+        <span lang="en">Zihua Zhi</span>
+      </a>
+      <nav class="navigation" aria-label="主页栏目">
+        <a href="#about">个人简介</a>
+        <a href="#works">学术成果</a>
+        <a href="#system">ENSO预测系统简介</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="container introduction" id="about" aria-labelledby="name">
+      <div class="profile">
+        <p class="section-label">个人简介</p>
+        <h1 id="name" lang="en">Zihua Zhi</h1>
+        <p class="profile-role">博士研究生 · 气候预测</p>
+        <p class="profile-bio">我研究热带太平洋海气相互作用与ENSO季节预测，关注海洋初始状态如何影响预报技巧，以及如何利用物理信息改进ENSO事件的概率预测。</p>
+        <a class="section-link" href="#works">浏览学术成果</a>
+      </div>
+      <figure class="map">
+        <div class="map-image">
+          <img src="./assets/tropical-pacific.webp" width="1470" height="532" fetchpriority="high" alt="以180°经线为中心的热带太平洋地形图。西侧是东亚和澳大利亚，东侧是美洲西岸，框线标出赤道中东太平洋的Niño3.4区域。">
+          <span class="map-region" lang="en" aria-hidden="true">Niño3.4</span>
+        </div>
+        <figcaption>
+          <div>
+            <span class="map-title">热带太平洋</span>
+            <span class="map-coordinates">Niño3.4 <span>5°S–5°N，170°W–120°W</span></span>
+          </div>
+          <a class="attribution" href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/50m-natural-earth-i-with-shaded-relief-and-water/" lang="en">Natural Earth</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="works" id="works" aria-labelledby="works-title">
+      <div class="container works-layout">
+        <header class="works-heading">
+          <h2 id="works-title">学术成果</h2>
+          <p>代表性研究</p>
+        </header>
+        <div class="work-list">
+          <article class="work">
+            <p class="work-field">预测技巧评估</p>
+            <div>
+              <h3>FGOALS-g3 CFS v1 的ENSO预测评估</h3>
+              <p>构建10成员季节集合预测系统，结合回报试验和NMME模式对比，评估Niño3.4指数的确定性与概率预测技巧。</p>
+            </div>
+          </article>
+          <article class="work">
+            <p class="work-field">海洋资料同化</p>
+            <div>
+              <h3>EnOI-IAU上层海温初始化</h3>
+              <p>开展三维上层海温同化。与EN4.2.2再分析数据对比，EnOI-IAU降低了赤道太平洋上层海温异常的初始化误差。</p>
+            </div>
+          </article>
+          <article class="work">
+            <p class="work-field">概率预测订正</p>
+            <div>
+              <h3>融合物理信息的PAS-NGR方法</h3>
+              <p>将起报前的Niño3.4指数和中西太平洋纬向风应力异常纳入概率订正，分析物理信息对预报可靠性与分辨率的贡献。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container system" id="system" aria-labelledby="system-title">
+      <header class="system-header">
+        <div>
+          <h2 id="system-title">ENSO预测系统简介</h2>
+          <p>基于FGOALS-g3耦合模式开展逐月起报的季节集合预测，跟踪El Niño和La Niña事件的演变。</p>
+        </div>
+        <dl class="system-facts" aria-label="第一代系统集合配置">
+          <div><dt>集合成员</dt><dd>10</dd></div>
+          <div><dt>预测月数</dt><dd>13</dd></div>
+        </dl>
+      </header>
+      <div class="system-editions">
+        <article class="edition">
+          <p class="section-label">第一代系统</p>
+          <h3 lang="en">FGOALS-g3 CFS v1</h3>
+          <p>采用SST Nudging进行海表温度初始化，利用集合预测评估ENSO的确定性与概率预测表现。</p>
+        </article>
+        <article class="edition">
+          <p class="section-label">第二代系统</p>
+          <h3 lang="en">FGOALS-g3 CFS v2</h3>
+          <p>采用EnOI-IAU同化三维上层海温，研究上层海洋热含量和温跃层初值的改进是否带来预测技巧提升。</p>
+        </article>
+      </div>
+      <dl class="components" aria-label="FGOALS-g3模式分量">
+        <div><dt>大气</dt><dd lang="en">GAMIL3</dd></div>
+        <div><dt>海洋</dt><dd lang="en">LICOM3</dd></div>
+        <div><dt>海冰</dt><dd lang="en">CICE4</dd></div>
+        <div><dt>陆面</dt><dd lang="en">CAS-LSM</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="container footer">
+    <span lang="en">Zihua Zhi</span>
+    <a href="#top">返回页首</a>
+  </footer>
+</body>
+</html>
