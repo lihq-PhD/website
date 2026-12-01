@@ -1,14 +1,14 @@
-# Zihua Zhi · 科研个人主页
+# 李昊谦 · 科研个人主页
 
-主页采用米白色与墨绿色版式，包含个人简介、学术成果和ENSO预测系统简介。
+主页包含个人简介、教育经历、研究方向、发表论文、科研项目和FGOALS-g3-CFS1.0简介。
 
 ## 预览和编辑
 
 解压源码包后，用浏览器打开 `public/index.html`。保持 `public/assets/` 与该文件的相对位置。正文和栏目在 `public/index.html`，布局和配色在 `public/assets/styles.css`。
 
-`academic-homepage-preview.html` 是另附的独立离线预览文件，内嵌图片与样式，可直接在浏览器打开。
+`academic-homepage-preview.html` 是另附的独立离线预览文件，内嵌样式，可直接在浏览器打开。
 
-英文展示名使用 Zihua Zhi。学术成果目前按代表性研究组织，可在核对论文题名、作者、年份和 DOI 后补充发表条目。
+论文按正式卷期年份倒序排列，采用APA第7版期刊论文格式。
 
 ## 部署到 EdgeOne Pages
 
@@ -16,4 +16,4 @@
 
 ## 地图来源
 
-热带太平洋地图基于 [Natural Earth I with Shaded Relief and Water](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/50m-natural-earth-i-with-shaded-relief-and-water/) 绘制，以180°经线为中心。Niño3.4区域范围依据 [NOAA PSL](https://psl.noaa.gov/enso/data.html)。
+备用地图文件位于 `public/assets/tropical-pacific.webp`。热带太平洋地图基于 [Natural Earth I with Shaded Relief and Water](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/50m-natural-earth-i-with-shaded-relief-and-water/) 绘制，以180°经线为中心。Niño3.4区域范围依据 [NOAA PSL](https://psl.noaa.gov/enso/data.html)。

@@ -3,116 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zihua Zhi 的科研主页。研究方向包括 ENSO 季节预测、海洋初始化与概率订正。">
+  <meta name="description" content="李昊谦的科研主页。南京信息工程大学在读博士研究生，研究方向为ENSO预测、短期气候预测和数值模式的开发与应用。">
   <meta name="theme-color" content="#f7f6ef">
-  <title>Zihua Zhi · ENSO与季节预测</title>
-  <link rel="icon" href="./assets/monogram.png" type="image/png">
+  <title>李昊谦 · 科研主页</title>
   <link rel="stylesheet" href="./assets/styles.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳转到正文</a>
   <header class="masthead">
     <div class="container masthead-inner">
-      <a class="wordmark" href="#top" aria-label="Zihua Zhi，返回页首">
-        <span class="monogram" aria-hidden="true">ZZ</span>
-        <span lang="en">Zihua Zhi</span>
-      </a>
+      <a class="wordmark" href="#top" aria-label="李昊谦，返回页首">李昊谦</a>
       <nav class="navigation" aria-label="主页栏目">
         <a href="#about">个人简介</a>
-        <a href="#works">学术成果</a>
-        <a href="#system">ENSO预测系统简介</a>
+        <a href="#education">教育经历</a>
+        <a href="#works">已发表论文</a>
+        <a href="#projects">科研项目</a>
+        <a href="#system"><span lang="en">FGOALS-g3-CFS1.0</span></a>
       </nav>
     </div>
   </header>
   <main id="main">
     <section class="container introduction" id="about" aria-labelledby="name">
       <div class="profile">
-        <p class="section-label">个人简介</p>
-        <h1 id="name" lang="en">Zihua Zhi</h1>
-        <p class="profile-role">博士研究生 · 气候预测</p>
-        <p class="profile-bio">我研究热带太平洋海气相互作用与ENSO季节预测，关注海洋初始状态如何影响预报技巧，以及如何利用物理信息改进ENSO事件的概率预测。</p>
-        <a class="section-link" href="#works">浏览学术成果</a>
-      </div>
-      <figure class="map">
-        <div class="map-image">
-          <img src="./assets/tropical-pacific.webp" width="1470" height="532" fetchpriority="high" alt="以180°经线为中心的热带太平洋地形图。西侧是东亚和澳大利亚，东侧是美洲西岸，框线标出赤道中东太平洋的Niño3.4区域。">
-          <span class="map-region" lang="en" aria-hidden="true">Niño3.4</span>
+        <h1 id="name">李昊谦</h1>
+        <p class="profile-english" lang="en">Haoqian Li</p>
+        <p class="profile-role">南京信息工程大学 · 博士研究生（在读）</p>
+        <div class="research-interests">
+          <h2>研究方向</h2>
+          <p>ENSO预测、短期气候预测、数值模式的开发与应用</p>
+          <ul class="model-list" lang="en">
+            <li>FGOALS-g3</li>
+            <li>CESM</li>
+            <li>ECHAM</li>
+            <li>RegCM</li>
+            <li>WRF</li>
+          </ul>
         </div>
-        <figcaption>
-          <div>
-            <span class="map-title">热带太平洋</span>
-            <span class="map-coordinates">Niño3.4 <span>5°S–5°N，170°W–120°W</span></span>
-          </div>
-          <a class="attribution" href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/50m-natural-earth-i-with-shaded-relief-and-water/" lang="en">Natural Earth</a>
-        </figcaption>
-      </figure>
+      </div>
+      <section class="education" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">教育经历</h2>
+        <ul class="education-list">
+          <li>
+            <p class="education-date"><time datetime="2024-09">2024.09</time>–至今</p>
+            <h3>南京信息工程大学</h3>
+            <p>气象学 · 博士（在读）</p>
+          </li>
+          <li>
+            <p class="education-date"><time datetime="2021-09">2021.09</time>–<time datetime="2024-06">2024.06</time></p>
+            <h3>南京信息工程大学</h3>
+            <p>气象学 · 硕士</p>
+          </li>
+          <li>
+            <p class="education-date"><time datetime="2017-09">2017.09</time>–<time datetime="2021-06">2021.06</time></p>
+            <h3>东北农业大学</h3>
+            <p>应用气象学 · 本科</p>
+          </li>
+        </ul>
+      </section>
     </section>
 
     <section class="works" id="works" aria-labelledby="works-title">
       <div class="container works-layout">
         <header class="works-heading">
-          <h2 id="works-title">学术成果</h2>
-          <p>代表性研究</p>
+          <h2 id="works-title">已发表论文</h2>
         </header>
         <div class="work-list">
-          <article class="work">
-            <p class="work-field">预测技巧评估</p>
-            <div>
-              <h3>FGOALS-g3 CFS v1 的ENSO预测评估</h3>
-              <p>构建10成员季节集合预测系统，结合回报试验和NMME模式对比，评估Niño3.4指数的确定性与概率预测技巧。</p>
-            </div>
-          </article>
-          <article class="work">
-            <p class="work-field">海洋资料同化</p>
-            <div>
-              <h3>EnOI-IAU上层海温初始化</h3>
-              <p>开展三维上层海温同化。与EN4.2.2再分析数据对比，EnOI-IAU降低了赤道太平洋上层海温异常的初始化误差。</p>
-            </div>
-          </article>
-          <article class="work">
-            <p class="work-field">概率预测订正</p>
-            <div>
-              <h3>融合物理信息的PAS-NGR方法</h3>
-              <p>将起报前的Niño3.4指数和中西太平洋纬向风应力异常纳入概率订正，分析物理信息对预报可靠性与分辨率的贡献。</p>
-            </div>
-          </article>
+          <section class="publication-group" aria-labelledby="papers-2026">
+            <h3 id="papers-2026">2026</h3>
+            <ul class="publication-list" lang="en">
+              <li>
+                <p>Jiang, Y., Chen, L., <strong>Li, H.</strong>, &amp; Zhu, Y. (2026). Parametric sensitivity analysis of East Asian summer-mean precipitation simulations by perturbed parameter ensemble experiments in CAM6. <i>Atmospheric and Oceanic Science Letters</i>, <i>19</i>(2), Article 100667. <a href="https://doi.org/10.1016/j.aosl.2025.100667">https://doi.org/10.1016/j.aosl.2025.100667</a></p>
+              </li>
+              <li>
+                <p>Zhou, X., Wang, L., Zhu, Y., <strong>Li, H.</strong>, &amp; Chen, L. (2026). Sensitivity of MJO simulation to the convective adjustment timescale in CAM6. <i>Atmospheric and Oceanic Science Letters</i>, <i>19</i>(4), Article 100705. <a href="https://doi.org/10.1016/j.aosl.2025.100705">https://doi.org/10.1016/j.aosl.2025.100705</a></p>
+              </li>
+              <li>
+                <p>Zhu, Y., Chen, L., <strong>Li, H.</strong>, &amp; Jiang, Y. (2026). Parametric sensitivity analysis of ENSO-related shortwave feedback simulations by PPE experiments in CAM6. <i>International Journal of Climatology</i>, <i>46</i>(3), Article e70210. <a href="https://doi.org/10.1002/joc.70210">https://doi.org/10.1002/joc.70210</a></p>
+              </li>
+            </ul>
+          </section>
+          <section class="publication-group" aria-labelledby="papers-2025">
+            <h3 id="papers-2025">2025</h3>
+            <ul class="publication-list" lang="en">
+              <li>
+                <p>Chen, L., Zhu, Y., Wang, Y., <strong>Li, H.</strong>, Sun, D.-Z., Sun, M., Yan, H., &amp; Yu, Y. (2025). Sensitivities of tropical Pacific precipitation simulations to physical parameters in CAM6 and implications for AGCMs. <i>Geophysical Research Letters</i>, <i>52</i>(12), Article e2025GL115456. <a href="https://doi.org/10.1029/2025GL115456">https://doi.org/10.1029/2025GL115456</a></p>
+              </li>
+            </ul>
+          </section>
+          <section class="publication-group" aria-labelledby="papers-2024">
+            <h3 id="papers-2024">2024</h3>
+            <ul class="publication-list">
+              <li>
+                <p><strong>李昊谦</strong>、王璐、陈林、孙明、葛子安、程一峰、张荣华（2024）。区域气候模式对长江中下游梅雨的数值模拟：积云对流参数化方案和水平分辨率的影响。<i>大气科学</i>，<i>48</i>（6），2178–2200。<a href="https://doi.org/10.3878/j.issn.1006-9895.2312.23111">https://doi.org/10.3878/j.issn.1006-9895.2312.23111</a></p>
+              </li>
+            </ul>
+          </section>
         </div>
       </div>
     </section>
 
+    <section class="container projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">科研项目</h2>
+      <h3>EnOI-IAU同化方法在FGOALS-g3模式短期气候预测中的应用</h3>
+      <p>江苏省研究生科研创新计划项目 · 项目编号 KYCX25_1581 · 主持</p>
+    </section>
+
     <section class="container system" id="system" aria-labelledby="system-title">
-      <header class="system-header">
-        <div>
-          <h2 id="system-title">ENSO预测系统简介</h2>
-          <p>基于FGOALS-g3耦合模式开展逐月起报的季节集合预测，跟踪El Niño和La Niña事件的演变。</p>
-        </div>
-        <dl class="system-facts" aria-label="第一代系统集合配置">
-          <div><dt>集合成员</dt><dd>10</dd></div>
-          <div><dt>预测月数</dt><dd>13</dd></div>
-        </dl>
-      </header>
-      <div class="system-editions">
-        <article class="edition">
-          <p class="section-label">第一代系统</p>
-          <h3 lang="en">FGOALS-g3 CFS v1</h3>
-          <p>采用SST Nudging进行海表温度初始化，利用集合预测评估ENSO的确定性与概率预测表现。</p>
-        </article>
-        <article class="edition">
-          <p class="section-label">第二代系统</p>
-          <h3 lang="en">FGOALS-g3 CFS v2</h3>
-          <p>采用EnOI-IAU同化三维上层海温，研究上层海洋热含量和温跃层初值的改进是否带来预测技巧提升。</p>
-        </article>
-      </div>
-      <dl class="components" aria-label="FGOALS-g3模式分量">
-        <div><dt>大气</dt><dd lang="en">GAMIL3</dd></div>
-        <div><dt>海洋</dt><dd lang="en">LICOM3</dd></div>
-        <div><dt>海冰</dt><dd lang="en">CICE4</dd></div>
-        <div><dt>陆面</dt><dd lang="en">CAS-LSM</dd></div>
-      </dl>
+      <h2 id="system-title"><span lang="en">FGOALS-g3-CFS1.0</span>简介</h2>
     </section>
   </main>
   <footer class="container footer">
-    <span lang="en">Zihua Zhi</span>
+    <span>李昊谦</span>
     <a href="#top">返回页首</a>
   </footer>
 </body>
