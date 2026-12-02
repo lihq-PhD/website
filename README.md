@@ -25,11 +25,7 @@
 
 ## 部署到 EdgeOne Pages
 
-将 `public/`、`scripts/`、`edge-functions/` 和 `edgeone.json` 提交到 GitHub 仓库根目录。EdgeOne Pages 导入仓库时，根目录使用 `./`，选择无框架或通用预设。构建命令由 `edgeone.json` 指定，用于生成预测数据目录，输出目录为 `./public`。
-
-### 启用 ENSO 页面统计
-
-在 EdgeOne Pages 的项目环境变量中设置 Upstash Redis 的 `UPSTASH_REDIS_REST_URL` 和 `UPSTASH_REDIS_REST_TOKEN`，然后重新部署。凭据只保存在服务端环境变量中。统计接口由 `edge-functions/api/enso-stats.js` 提供，访问量和点赞数从启用时开始累计。只提供静态文件的本地预览仍可使用预测查询，统计显示为暂不可用。
+将 `public/`、`scripts/` 和 `edgeone.json` 提交到 GitHub 仓库根目录。EdgeOne Pages 导入仓库时，根目录使用 `./`，选择无框架或通用预设。构建命令由 `edgeone.json` 指定，用于生成预测数据目录，输出目录为 `./public`。
 
 ## 地图来源
 
