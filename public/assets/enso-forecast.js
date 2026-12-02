@@ -80,49 +80,31 @@
     const right = width - 30;
     const top = 49;
     const bottom = height - 49;
-    let min = 0;
-    let max = 0;
-    for (const values of [chart.observed, ...chart.members.map(member => member.values)]) {
-      for (const value of values) {
-        if (value === null) continue;
-        min = Math.min(min, value);
-        max = Math.max(max, value);
-      }
-    }
-    if (max - min < 1) {
-      min -= 0.5;
-      max += 0.5;
-    }
-    const padding = (max - min) * 0.06;
-    const roughStep = (max - min + 2 * padding) / 6;
-    const magnitude = 10 ** Math.floor(Math.log10(roughStep));
-    const step = [1, 2, 2.5, 5, 10].find(value => value >= roughStep / magnitude) * magnitude;
-    const lowerTick = Math.floor((min - padding) / step);
-    const upperTick = Math.ceil((max + padding) / step);
-    const y = value => bottom - (value / step - lowerTick) / (upperTick - lowerTick) * (bottom - top);
+    const min = -3.5;
+    const max = 3.5;
+    const y = value => bottom - (value - min) / (max - min) * (bottom - top);
     const x = index => left + index * (right - left) / (chart.months.length - 1);
     const boundary = (x(data.historyLength - 1) + x(data.historyLength)) / 2;
 
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = "#f1f5ef";
+    ctx.fillStyle = "#e7f2fa";
     ctx.fillRect(boundary, top, right - boundary, bottom - top);
+    ctx.fillStyle = "#000";
     ctx.font = "12px system-ui";
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
-    for (let tick = lowerTick; tick <= upperTick; tick++) {
-      const value = tick * step;
-      const pos = y(value);
-      ctx.strokeStyle = tick === 0 ? "#a5b3a7" : "#e0e6df";
+    for (let tick = Math.ceil(min); tick <= Math.floor(max); tick++) {
+      const pos = y(tick);
+      ctx.strokeStyle = tick === 0 ? "#9eb5c8" : "#dce7ef";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(left, pos);
       ctx.lineTo(right, pos);
       ctx.stroke();
-      ctx.fillStyle = "#475b50";
-      ctx.fillText(String(Number(value.toPrecision(5))), left - 9, pos);
+      ctx.fillText(String(tick), left - 9, pos);
     }
-    ctx.strokeStyle = "#7d9083";
+    ctx.strokeStyle = "#7898af";
     ctx.beginPath();
     ctx.moveTo(left, top);
     ctx.lineTo(left, bottom);
@@ -135,7 +117,6 @@
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.textAlign = "center";
-    ctx.fillStyle = "#365e4e";
     ctx.font = "13px system-ui";
     ctx.fillText("观测", (left + boundary) / 2, 32);
     ctx.fillText(`起报 ${chart.months[data.historyLength].replace("-", ".")} · 集合预测`, (boundary + right) / 2, 32);
@@ -178,9 +159,14 @@
       });
     }
 
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, top, width, bottom - top);
+    ctx.clip();
     drawSeries(chart.observed, 0, "#111111", 2.5);
-    for (const member of chart.members) drawSeries(member.values, data.historyLength, "#7c827e", 1);
+    for (const member of chart.members) drawSeries(member.values, data.historyLength, "#808080", 1);
     drawSeries(chart.mean, data.historyLength, "#b72d35", 2.8, true);
+    ctx.restore();
   }
 
   function updateTable() {

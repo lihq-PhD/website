@@ -1,7 +1,7 @@
-.forecast-page { padding-block: clamp(2rem, 5vw, 4rem) 4rem; }
+.forecast-page { padding-block: clamp(2rem, 5vw, 4rem) 2rem; }
 .forecast-intro h1 {
   margin-block: .35rem .65rem;
-  font: 700 clamp(2.2rem, 5vw, 3.7rem)/1.2 var(--serif);
+  font: 750 clamp(2rem, 4.5vw, 3.25rem)/1.2 system-ui, "Microsoft YaHei", sans-serif;
 }
 .forecast-intro p { color: var(--muted); }
 .forecast-wordmark, .forecast-result-heading h2 {
@@ -9,6 +9,12 @@
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: 0;
 }
+.forecast-navigation a {
+  padding-inline: .7rem;
+  border-radius: .35rem;
+  background: var(--nav-blue);
+}
+.forecast-navigation a:hover { background: var(--nav-active-blue); }
 
 .forecast-query {
   display: flex;
@@ -18,11 +24,11 @@
   margin-top: 1.5rem;
 }
 .query-field { display: grid; gap: .35rem; }
-.forecast-query label { font-weight: 700; }
+.forecast-query label { color: var(--accent); font-weight: 700; }
 .forecast-query input, .forecast-page select, .forecast-query button {
   min-height: 2.75rem;
   padding: .5rem .75rem;
-  border: 1px solid #82978a;
+  border: 1px solid #809db4;
   border-radius: .28rem;
   background: #fff;
   color: var(--ink);
@@ -37,7 +43,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.forecast-query button:hover { background: #274b3d; }
+.forecast-query button:hover { background: var(--masthead-blue); }
 .forecast-status { margin-top: .85rem; color: var(--muted); }
 
 .forecast-result {
@@ -63,11 +69,11 @@
   margin-top: .65rem;
   padding: 0;
   list-style: none;
-  color: var(--muted);
+  color: #000;
 }
 .forecast-legend li { display: flex; align-items: center; gap: .42rem; }
 .forecast-legend span { display: inline-block; width: 1.75rem; border-top: 3px solid #111; }
-.forecast-legend .legend-member { border-top-width: 1px; border-color: #7c827e; }
+.forecast-legend .legend-member { border-top-width: 1px; border-color: #808080; }
 .forecast-legend .legend-mean {
   position: relative;
   height: 2px;
@@ -93,6 +99,7 @@
   min-width: 100%;
   margin-top: .65rem;
   border-collapse: collapse;
+  color: #000;
   font-variant-numeric: tabular-nums;
 }
 .forecast-values th, .forecast-values td {
@@ -104,3 +111,17 @@
 .forecast-values th { background: var(--wash); }
 .forecast-values th:first-child, .forecast-values td:first-child { text-align: left; }
 
+.forecast-data-notes { margin-top: 1.5rem; }
+.forecast-data-notes h2 {
+  margin-bottom: .35rem;
+  font: 700 1.2rem/1.4 system-ui, "Microsoft YaHei", sans-serif;
+}
+.forecast-data-notes p + p { margin-top: .2rem; }
+.forecast-data-notes a, .forecast-footer-note a { color: var(--accent); }
+
+.forecast-footer-note { min-width: 0; overflow-wrap: anywhere; }
+.forecast-footer .site-qr { flex: none; }
+
+@media (max-width: 30rem) {
+  .forecast-footer { flex-wrap: wrap; }
+}

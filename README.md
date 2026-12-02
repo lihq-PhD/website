@@ -4,7 +4,7 @@
 
 ## 预览和编辑
 
-解压源码包后，用浏览器打开 `public/index.html`。保持 `public/assets/` 与该文件的相对位置。正文和栏目在 `public/index.html`，布局和配色在 `public/assets/styles.css`。
+解压源码包后，用浏览器打开 `public/index.html`。保持 `public/assets/` 与该文件的相对位置。正文和栏目在 `public/index.html`，首页布局和配色在 `public/assets/homepage.css`，通用样式在 `public/assets/styles.css`。
 
 `academic-homepage-preview.html` 是另附的独立离线预览文件，内嵌样式，可直接在浏览器打开。
 

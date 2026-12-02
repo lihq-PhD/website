@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="按起报年月查询FGOALS-g3-CFS1.0的Niño3.4月尺度集合预测。">
-  <meta name="theme-color" content="#f7f6ef">
+  <meta name="theme-color" content="#055c98">
   <title>ENSO实时预测查询 · FGOALS-g3-CFS1.0</title>
   <link rel="icon" href="./assets/favicon-smile.png" type="image/png" sizes="32x32">
-  <link rel="stylesheet" href="./assets/styles.css">
-  <link rel="stylesheet" href="./assets/enso-forecast.css">
+  <link rel="stylesheet" href="./assets/styles.css?v=blue-theme-2">
+  <link rel="stylesheet" href="./assets/enso-forecast.css?v=data-notes-1">
   <script defer src="./assets/vendor/jszip.min.js"></script>
   <script defer src="./assets/forecast-data.js"></script>
-  <script defer src="./assets/enso-forecast.js"></script>
+  <script defer src="./assets/enso-forecast.js?v=data-notes-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳转到正文</a>
   <header class="masthead">
     <div class="container masthead-inner">
       <a class="wordmark forecast-wordmark" href="./index.html#system" lang="en">FGOALS-g3-CFS1.0</a>
-      <nav class="navigation" aria-label="站点导航">
+      <nav class="navigation forecast-navigation" aria-label="站点导航">
         <a href="./index.html#system">返回预测系统简介</a>
       </nav>
     </div>
@@ -26,7 +26,7 @@
   <main class="container forecast-page" id="main">
     <div class="forecast-intro">
       <h1>ENSO实时预测查询</h1>
-      <p>按起报年月查看 Niño3.4 指数。图中显示起报前 7 个月的观测与从起报月开始的 13 个月集合预测。</p>
+      <p>FGOALS-g3-CFS1.0实时ENSO预测：按起报年月查询 Niño3.4 指数预测结果。图中显示起报前 7 个月的观测与从起报月开始的未来 13 个月集合预测。</p>
     </div>
 
     <form class="forecast-query" id="forecast-query">
@@ -72,6 +72,19 @@
         </div>
       </details>
     </section>
+
+    <section class="forecast-data-notes" aria-labelledby="forecast-data-title">
+      <h2 id="forecast-data-title">数据说明</h2>
+      <p><strong>观测数据</strong>　<a href="https://www.metoffice.gov.uk/hadobs/hadisst/">HadISST</a>，气候态基准为 1991–2020 年。</p>
+      <p><strong>预测数据</strong>　FGOALS-g3-CFS1.0，气候态基准为 1991–2020 年。集合成员数可能随起报年月而异。</p>
+    </section>
   </main>
+  <footer class="container footer forecast-footer">
+    <p class="forecast-footer-note">本页面发布的 ENSO 实时预测结果仅供参考。如需获取预测数据或洽谈科研合作，请发送邮件至 <a href="mailto:lihq_enso@163.com">lihq_enso@163.com</a>。</p>
+    <a class="site-qr" href="https://lihq-enso.group/enso-forecast.html">
+      <img src="./assets/enso-forecast-qr.png" width="222" height="222" alt="">
+      <span>扫码查预测</span>
+    </a>
+  </footer>
 </body>
 </html>

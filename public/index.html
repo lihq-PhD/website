@@ -4,36 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="李昊谦的科研主页。南京信息工程大学在读博士研究生，研究方向为ENSO预测、短期气候预测和数值模式的开发与应用。">
-  <meta name="theme-color" content="#f7f6ef">
+  <meta name="theme-color" content="#055c98">
   <title>李昊谦 · 科研主页</title>
   <link rel="icon" href="./assets/favicon-smile.png" type="image/png" sizes="32x32">
-  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/styles.css?v=blue-theme-2">
+  <link rel="stylesheet" href="./assets/homepage.css?v=blue-theme-2">
 </head>
-<body id="top">
+<body class="homepage" id="top">
   <a class="skip-link" href="#main">跳转到正文</a>
   <header class="masthead">
     <div class="container masthead-inner">
-      <a class="wordmark" href="#top" aria-label="李昊谦，返回页首">李昊谦</a>
-      <nav class="navigation" aria-label="主页栏目">
-        <a href="#about">个人简介</a>
-        <a href="#education">教育经历</a>
-        <a href="#works">论文发表</a>
-        <a href="#projects">科研项目</a>
-        <a href="#system"><span lang="en">FGOALS-g3-CFS1.0</span></a>
+      <a class="wordmark" href="#top" aria-label="李昊谦，返回页首"><span lang="en">Haoqian Li</span></a>
+      <nav class="navigation homepage-tabs" aria-label="主页栏目">
+        <a href="#about"><span>个人简介</span><span lang="en">About</span></a>
+        <a href="#projects"><span>科研项目</span><span lang="en">Projects</span></a>
+        <a href="#works"><span>论文发表</span><span lang="en">Publications</span></a>
+        <a href="#system"><span>ENSO实时预测</span><span lang="en">ENSO Forecast</span></a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section class="container introduction" id="about" aria-labelledby="name">
-      <div class="profile">
-        <h1 id="name">李昊谦</h1>
-        <p class="profile-english" lang="en">Haoqian Li</p>
-        <p class="profile-role">南京信息工程大学 · 博士研究生（在读）</p>
-        <p class="profile-contact">邮箱：<a href="mailto:lihq_enso@163.com">lihq_enso@163.com</a></p>
-        <div class="research-interests">
-          <h2>研究方向</h2>
+    <figure class="home-banner">
+      <img src="./assets/el-nino-sst-map.png" width="1276" height="419" alt="赤道中东太平洋的红色暖海温距平带。">
+    </figure>
+
+    <div class="container home-content">
+      <section id="about" aria-labelledby="about-title">
+        <h1 id="about-title">个人简介</h1>
+        <div class="identity-details">
+          <p class="identity-name">李昊谦</p>
+          <p class="identity-english" lang="en">Haoqian Li</p>
+          <p class="identity-affiliation">南京信息工程大学 · 气象学博士研究生（在读）</p>
+          <p class="identity-contact">邮箱：<a href="mailto:lihq_enso@163.com">lihq_enso@163.com</a></p>
+        </div>
+        <div class="home-research" id="research">
+          <h3>研究方向</h3>
           <p>ENSO预测、短期气候预测、数值模式的开发与应用</p>
-          <ul class="model-list" lang="en">
+          <ul class="home-models" lang="en" aria-label="研究中使用的模式">
             <li>FGOALS-g3</li>
             <li>CESM</li>
             <li>ECHAM</li>
@@ -41,34 +48,37 @@
             <li>WRF</li>
           </ul>
         </div>
-      </div>
-      <section class="education" id="education" aria-labelledby="education-title">
-        <h2 id="education-title">教育经历</h2>
-        <ul class="education-list">
-          <li>
-            <p class="education-date"><time datetime="2024-09">2024.09</time>–至今</p>
-            <h3>南京信息工程大学</h3>
-            <p>气象学 · 博士（在读）</p>
-          </li>
-          <li>
-            <p class="education-date"><time datetime="2021-09">2021.09</time>–<time datetime="2024-06">2024.06</time></p>
-            <h3>南京信息工程大学</h3>
-            <p>气象学 · 硕士</p>
-          </li>
-          <li>
-            <p class="education-date"><time datetime="2017-09">2017.09</time>–<time datetime="2021-06">2021.06</time></p>
-            <h3>东北农业大学</h3>
-            <p>应用气象学 · 本科</p>
-          </li>
-        </ul>
-      </section>
-    </section>
 
-    <section class="works" id="works" aria-labelledby="works-title">
-      <div class="container works-layout">
-        <header class="works-heading">
-          <h2 id="works-title">论文发表</h2>
-        </header>
+        <section class="home-education" id="education" aria-labelledby="education-title">
+          <h2 id="education-title">教育经历</h2>
+          <ul class="education-list">
+            <li>
+              <p class="education-date"><time datetime="2024-09">2024.09</time>–至今</p>
+              <h3>南京信息工程大学</h3>
+              <p>气象学 · 博士（在读）</p>
+            </li>
+            <li>
+              <p class="education-date"><time datetime="2021-09">2021.09</time>–<time datetime="2024-06">2024.06</time></p>
+              <h3>南京信息工程大学</h3>
+              <p>气象学 · 硕士</p>
+            </li>
+            <li>
+              <p class="education-date"><time datetime="2017-09">2017.09</time>–<time datetime="2021-06">2021.06</time></p>
+              <h3>东北农业大学</h3>
+              <p>应用气象学 · 本科</p>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="home-projects" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">科研项目</h2>
+        <h3>EnOI-IAU同化方法在FGOALS-g3模式短期气候预测中的应用</h3>
+        <p>江苏省研究生科研创新计划项目 · 项目编号 KYCX25_1581 · 主持</p>
+      </section>
+
+      <section class="home-works" id="works" aria-labelledby="works-title">
+        <h2 id="works-title">论文发表</h2>
         <div class="work-list">
           <section class="publication-group" aria-labelledby="papers-2026">
             <h3 id="papers-2026">2026</h3>
@@ -104,19 +114,14 @@
             </ul>
           </section>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="container projects" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">科研项目</h2>
-      <h3>EnOI-IAU同化方法在FGOALS-g3模式短期气候预测中的应用</h3>
-      <p>江苏省研究生科研创新计划项目 · 项目编号 KYCX25_1581 · 主持</p>
-    </section>
-
-    <section class="container system" id="system" aria-labelledby="system-title">
-      <h2 id="system-title"><span lang="en">FGOALS-g3-CFS1.0</span>简介</h2>
-      <a class="system-link" href="./enso-forecast.html">ENSO实时预测查询</a>
-    </section>
+      <section class="forecast-feature" id="system" aria-labelledby="system-title">
+        <h2 id="system-title"><span lang="en">FGOALS-g3-CFS1.0</span>简介</h2>
+        <p>按起报年月查询 Niño3.4 指数，查看起报前 7 个月的观测和 13 个月的集合预测。</p>
+        <a class="forecast-cta" href="./enso-forecast.html">ENSO 实时预测查询</a>
+      </section>
+    </div>
   </main>
   <footer class="container footer">
     <span>李昊谦</span>
