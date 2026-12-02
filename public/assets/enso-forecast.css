@@ -112,6 +112,28 @@
 .forecast-values th { background: var(--wash); }
 .forecast-values th:first-child, .forecast-values td:first-child { text-align: left; }
 
+.forecast-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1rem;
+  margin-top: 1.25rem;
+}
+.forecast-stats strong { font-variant-numeric: tabular-nums; }
+.forecast-stats button {
+  min-height: 2.75rem;
+  padding: .35rem .85rem;
+  border: 1px solid var(--nav-border);
+  border-radius: .35rem;
+  background: #fff;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.forecast-stats button:hover { background: var(--wash); }
+.forecast-stats-status { flex-basis: 100%; color: var(--muted); font-size: .875rem; }
+.forecast-stats-status:empty { display: none; }
+
 .forecast-data-notes { margin-top: 1.5rem; }
 .forecast-data-notes h2 {
   margin-bottom: .35rem;
