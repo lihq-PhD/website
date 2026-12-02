@@ -39,7 +39,7 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: clamp(7rem, 16vw, 13.5rem);
+  max-height: 13.5rem;
   object-fit: cover;
 }
 

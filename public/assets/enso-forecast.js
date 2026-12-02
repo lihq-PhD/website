@@ -76,14 +76,17 @@
     canvas.height = Math.round(height * pixelRatio);
     const ctx = canvas.getContext("2d");
     ctx.scale(canvas.width / width, canvas.height / height);
-    const left = 64;
-    const right = width - 30;
+    const compact = width < 480;
+    const left = compact ? 46 : 64;
+    const right = width - (compact ? 23 : 30);
     const top = 49;
     const bottom = height - 49;
     const min = -3.5;
     const max = 3.5;
     const y = value => bottom - (value - min) / (max - min) * (bottom - top);
-    const x = index => left + index * (right - left) / (chart.months.length - 1);
+    const lastMonth = chart.months.length - 1;
+    const monthWidth = (right - left) / lastMonth;
+    const x = index => left + index * monthWidth;
     const boundary = (x(data.historyLength - 1) + x(data.historyLength)) / 2;
 
     ctx.fillStyle = "#fff";
@@ -119,13 +122,20 @@
     ctx.textAlign = "center";
     ctx.font = "13px system-ui";
     ctx.fillText("观测", (left + boundary) / 2, 32);
-    ctx.fillText(`起报 ${chart.months[data.historyLength].replace("-", ".")} · 集合预测`, (boundary + right) / 2, 32);
+    const forecastLabel = compact ? "集合预测" : `起报 ${chart.months[data.historyLength].replace("-", ".")} · 集合预测`;
+    ctx.fillText(forecastLabel, (boundary + right) / 2, 32);
     ctx.font = "10px system-ui";
-    chart.months.forEach((label, i) => ctx.fillText(label.replace("-", "."), x(i), bottom + 13));
+    const labelSpacing = ctx.measureText("0000.00").width + 8;
+    const monthStep = Math.ceil(labelSpacing / monthWidth);
+    // Reserve room for the final label, even when it falls between regular ticks.
+    for (let i = 0; i <= lastMonth - monthStep; i += monthStep) {
+      ctx.fillText(chart.months[i].replace("-", "."), x(i), bottom + 13);
+    }
+    ctx.fillText(chart.months[lastMonth].replace("-", "."), x(lastMonth), bottom + 13);
     ctx.font = "12px system-ui";
     ctx.fillText("年月", (left + right) / 2, bottom + 34);
     ctx.save();
-    ctx.translate(16, (top + bottom) / 2);
+    ctx.translate(compact ? 11 : 16, (top + bottom) / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.fillText("Niño3.4 (°C)", 0, 0);
     ctx.restore();

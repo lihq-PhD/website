@@ -8,10 +8,10 @@
   <title>ENSO实时预测查询 · FGOALS-g3-CFS1.0</title>
   <link rel="icon" href="./assets/favicon-smile.png" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="./assets/styles.css?v=blue-theme-2">
-  <link rel="stylesheet" href="./assets/enso-forecast.css?v=data-notes-1">
+  <link rel="stylesheet" href="./assets/enso-forecast.css?v=responsive-chart-1">
   <script defer src="./assets/vendor/jszip.min.js"></script>
   <script defer src="./assets/forecast-data.js"></script>
-  <script defer src="./assets/enso-forecast.js?v=data-notes-1"></script>
+  <script defer src="./assets/enso-forecast.js?v=responsive-chart-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳转到正文</a>
@@ -60,13 +60,12 @@
         <li><span class="legend-member" aria-hidden="true"></span>集合成员</li>
         <li><span class="legend-mean" aria-hidden="true"></span>集合平均</li>
       </ul>
-      <div class="forecast-scroll" role="region" aria-label="Niño3.4 时间序列图，可横向滚动" tabindex="0">
-        <canvas id="forecast-chart" width="1000" height="410" role="img" aria-labelledby="forecast-title" aria-describedby="forecast-count">
-          图表对应的数值可在下方的月度数据表查看。
-        </canvas>
-      </div>
+      <canvas id="forecast-chart" width="1000" height="410" role="img" aria-labelledby="forecast-title" aria-describedby="forecast-count">
+        图表对应的数值可在下方的月度数据表查看。
+      </canvas>
       <details class="forecast-values" id="forecast-values">
         <summary>查看月度数据</summary>
+        <p class="forecast-table-hint">左右滑动查看全部集合成员。</p>
         <div class="forecast-scroll" role="region" aria-label="月度数据表，可横向滚动" tabindex="0">
           <table id="forecast-table" aria-label="各月Niño3.4观测及集合预测数值，单位 °C"></table>
         </div>

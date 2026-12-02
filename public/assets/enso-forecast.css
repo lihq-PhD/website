@@ -92,7 +92,8 @@
   content: "";
 }
 .forecast-scroll { overflow-x: auto; }
-#forecast-chart { display: block; width: 100%; min-width: 54rem; height: clamp(19rem, 42vw, 25rem); }
+#forecast-chart { display: block; width: 100%; height: clamp(19rem, 42vw, 25rem); }
+.forecast-table-hint { display: none; }
 .forecast-values { border-top: 1px solid var(--line); padding-top: .75rem; }
 .forecast-values summary { width: fit-content; cursor: pointer; color: var(--accent); }
 .forecast-values table {
@@ -121,6 +122,23 @@
 
 .forecast-footer-note { min-width: 0; overflow-wrap: anywhere; }
 .forecast-footer .site-qr { flex: none; }
+
+@media (max-width: 48rem) {
+  .forecast-result { padding-inline: .65rem; }
+  .forecast-table-hint {
+    display: block;
+    margin-top: .35rem;
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  .forecast-values th, .forecast-values td { padding-inline: .5rem; }
+  .forecast-values th:first-child, .forecast-values td:first-child {
+    position: sticky;
+    left: 0;
+    box-shadow: inset -1px 0 var(--line);
+  }
+  .forecast-values td:first-child { background: #fff; }
+}
 
 @media (max-width: 30rem) {
   .forecast-footer { flex-wrap: wrap; }
