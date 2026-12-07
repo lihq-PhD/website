@@ -158,6 +158,18 @@
 .forecast-cta { margin-top: .7rem; background: var(--accent); color: #fff; }
 .forecast-cta:hover { background: var(--masthead-blue); }
 
+.forecast-figures {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.forecast-figures img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
 @media (max-width: 64rem) {
   .homepage .masthead-inner { flex-wrap: wrap; padding-top: .2rem; }
   .homepage .homepage-tabs { width: 100%; }
