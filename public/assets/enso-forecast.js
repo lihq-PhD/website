@@ -81,8 +81,8 @@
     const right = width - (compact ? 23 : 30);
     const top = 49;
     const bottom = height - 49;
-    const min = -3.5;
-    const max = 3.5;
+    const min = -3;
+    const max = 4;
     const y = value => bottom - (value - min) / (max - min) * (bottom - top);
     const lastMonth = chart.months.length - 1;
     const monthWidth = (right - left) / lastMonth;
@@ -91,8 +91,6 @@
 
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = "#e7f2fa";
-    ctx.fillRect(boundary, top, right - boundary, bottom - top);
     ctx.fillStyle = "#000";
     ctx.font = "12px system-ui";
     ctx.textAlign = "right";
