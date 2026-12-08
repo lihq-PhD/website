@@ -1,5 +1,20 @@
 {
   "installCommand": "true",
-  "buildCommand": "node scripts/build-enso-catalog.mjs",
-  "outputDirectory": "./public"
+  "buildCommand": "node scripts/build-site.mjs",
+  "outputDirectory": "./dist",
+  "nodeVersion": "22.21.1",
+  "headers": [
+    {
+      "source": "/",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/index.html",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/enso-forecast.html",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }
+  ]
 }

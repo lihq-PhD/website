@@ -25,7 +25,9 @@
 
 ## 部署到 EdgeOne Pages
 
-将 `public/`、`scripts/` 和 `edgeone.json` 提交到 GitHub 仓库根目录。EdgeOne Pages 导入仓库时，根目录使用 `./`，选择无框架或通用预设。构建命令由 `edgeone.json` 指定，用于生成预测数据目录，输出目录为 `./public`。
+在 GitHub 仓库根目录保留 `public/`、`scripts/` 和 `edgeone.json`。EdgeOne Pages 的项目根目录使用 `./`，选择无框架或通用预设。构建命令为 `node scripts/build-site.mjs`，发布目录为 `./dist`。
+
+构建会在 `dist/` 生成预测数据目录，并为页面引用的 CSS 和 JavaScript 自动生成带内容指纹的文件名。更新源码或数据后提交并推送即可，`dist/` 由部署时生成。首页和预测页通过 `Cache-Control: no-cache` 在复用缓存前检查更新。
 
 ## 地图来源
 
