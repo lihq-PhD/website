@@ -2,6 +2,10 @@
 
 (() => {
   const data = ForecastData;
+  const english = document.documentElement.lang === "en";
+  const translate = (zh, en) => english ? en : zh;
+  const dataDirectory = new URL("../data/enso/", document.currentScript.src);
+  const languageLink = document.querySelector("[data-forecast-language]");
   const year = document.querySelector("#forecast-year");
   const month = document.querySelector("#forecast-month");
   const query = document.querySelector("#forecast-query");
@@ -32,37 +36,47 @@
   }
 
   async function fetchTable(name) {
-    if (!data.tablePattern.test(name)) throw new Error("数据目录中的表格文件名无效。");
-    const response = await fetch(`./data/enso/${encodeURIComponent(name)}`, { cache: "no-cache" });
-    if (!response.ok) throw new Error(`无法读取 ${name}（HTTP ${response.status}）。`);
+    if (!data.tablePattern.test(name)) throw new Error(translate("数据目录中的表格文件名无效。", "Invalid data filename."));
+    const response = await fetch(new URL(encodeURIComponent(name), dataDirectory), { cache: "no-cache" });
+    if (!response.ok) throw new Error(translate(
+      `无法读取 ${name}（HTTP ${response.status}）。`, `Could not load ${name} (HTTP ${response.status}).`));
     return data.readRows(await response.blob(), name);
   }
 
   async function showForecast(start) {
     const currentRequest = ++requestId;
     activeStart = start;
-    showStatus("正在读取预测数据…");
+    showStatus(translate("正在读取预测数据…", "Loading forecast data…"));
     result.hidden = true;
     try {
       const filename = runs.get(start);
       const example = !runs.size && start === data.exampleStart ? data.example() : null;
       if (!filename && !example) {
-        showStatus(`${start.replace("-", ".")} 尚无可查询的预测。${archiveNotice}`);
+        showStatus([translate(
+          `${start.replace("-", ".")} 尚无可查询的预测。`, `No forecast is available for ${start}.`),
+        archiveNotice].filter(Boolean).join(" "));
         return;
       }
       const members = example?.members ?? data.parseForecast(await fetchTable(filename), start);
       if (currentRequest !== requestId) return;
       chart = data.seriesFor(start, members, example?.observations ?? observations);
       const missing = chart.observed.filter(value => value === null).length;
-      const missingNotice = missing ? `起报前 ${missing} 个月缺少观测数据。` : "";
-      showStatus(missingNotice + archiveNotice);
-      title.textContent = `${start.replace("-", ".")} 起报 · Niño3.4 指数预测`;
-      counts.textContent = `${members.length} 个成员 · ${data.forecastLength} 个预测月${example ? " · 演示" : ""}`;
+      const missingNotice = missing ? translate(
+        `起报前 ${missing} 个月缺少观测数据。`,
+        `Observations are missing for ${missing} of the 7 months before initialization.`) : "";
+      showStatus([missingNotice, archiveNotice].filter(Boolean).join(" "));
+      title.textContent = translate(
+        `${start.replace("-", ".")} 起报 · Niño3.4 指数预测`, `Niño3.4 Index Forecast · Initialized ${start}`);
+      counts.textContent = translate(
+        `${members.length} 个成员 · ${data.forecastLength} 个预测月${example ? " · 演示" : ""}`,
+        `${members.length} ${members.length === 1 ? "member" : "members"} · ${data.forecastLength} forecast months${example ? " · Example" : ""}`);
+      if (languageLink) languageLink.hash = start;
       result.hidden = false;
       drawChart();
       updateTable();
     } catch (error) {
-      if (currentRequest === requestId) showStatus(`读取预测失败。${error.message}`);
+      if (currentRequest === requestId) showStatus(translate(
+        `读取预测失败。${error.message}`, `Could not load the forecast. ${error.message}`));
     }
   }
 
@@ -119,8 +133,10 @@
     ctx.setLineDash([]);
     ctx.textAlign = "center";
     ctx.font = "13px system-ui";
-    ctx.fillText("观测", (left + boundary) / 2, 32);
-    const forecastLabel = compact ? "集合预测" : `起报 ${chart.months[data.historyLength].replace("-", ".")} · 集合预测`;
+    ctx.fillText(translate("观测", compact ? "Observed" : "Observations"), (left + boundary) / 2, 32);
+    const start = chart.months[data.historyLength];
+    const forecastLabel = compact ? translate("集合预测", "Forecast") : translate(
+      `起报 ${start.replace("-", ".")} · 集合预测`, `Ensemble Forecast · Initialized ${start}`);
     ctx.fillText(forecastLabel, (boundary + right) / 2, 32);
     ctx.font = "10px system-ui";
     const labelSpacing = ctx.measureText("0000.00").width + 8;
@@ -131,7 +147,7 @@
     }
     ctx.fillText(chart.months[lastMonth].replace("-", "."), x(lastMonth), bottom + 13);
     ctx.font = "12px system-ui";
-    ctx.fillText("年月", (left + right) / 2, bottom + 34);
+    ctx.fillText(translate("年月", "Month"), (left + right) / 2, bottom + 34);
     ctx.save();
     ctx.translate(compact ? 11 : 16, (top + bottom) / 2);
     ctx.rotate(-Math.PI / 2);
@@ -178,7 +194,10 @@
   }
 
   function updateTable() {
-    const labels = ["年月", "观测", "集合平均", ...chart.members.map((_, index) => `M${index + 1}`)];
+    const labels = [
+      translate("年月", "Month"), translate("观测", "Observations"), translate("集合平均", "Ensemble mean"),
+      ...chart.members.map((_, index) => `M${index + 1}`),
+    ];
     table.replaceChildren();
     const header = table.createTHead().insertRow();
     for (const label of labels) {
@@ -205,7 +224,7 @@
   async function localTableNames() {
     if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return null;
     try {
-      const response = await fetch("./data/enso/", { cache: "no-store" });
+      const response = await fetch(dataDirectory, { cache: "no-store" });
       if (!response.ok) return null;
       const listing = new DOMParser().parseFromString(await response.text(), "text/html");
       const files = [...listing.querySelectorAll("a[href]")].map(link => link.getAttribute("href"));
@@ -217,8 +236,8 @@
   }
 
   async function readCatalog() {
-    const response = await fetch("./data/enso/catalog.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error("无法读取预测目录。");
+    const response = await fetch(new URL("catalog.json", dataDirectory), { cache: "no-cache" });
+    if (!response.ok) throw new Error(translate("无法读取预测目录。", "Could not load the forecast catalog."));
     return response.json();
   }
 
@@ -247,17 +266,18 @@
       try {
         observations = data.parseObservations(await fetchTable(observationFile));
       } catch {
-        archiveNotice = "观测表读取失败。";
+        archiveNotice = translate("观测表读取失败。", "Could not load the observation data.");
       }
     }
-    if (!files && !catalog) archiveNotice = "预测目录读取失败。";
+    if (!files && !catalog) archiveNotice = translate("预测目录读取失败。", "Could not load the forecast catalog.");
   }
 
   new ResizeObserver(drawChart).observe(canvas);
   async function initialize() {
     if (location.protocol !== "file:") await readArchive();
     const latest = [...runs.keys()].sort().at(-1);
-    const start = activeStart ?? latest ?? data.exampleStart;
+    const linkedStart = location.hash.slice(1);
+    const start = activeStart ?? (runs.has(linkedStart) ? linkedStart : latest) ?? data.exampleStart;
     setStart(start);
     await showForecast(start);
   }

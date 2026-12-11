@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore monthly FGOALS-g3-CFS1.0 ensemble forecasts of the Niño3.4 index by initialization date.">
+  <meta name="theme-color" content="#055c98">
+  <title>Real-Time ENSO Forecasts · FGOALS-g3-CFS1.0</title>
+  <link rel="icon" href="../assets/favicon-smile.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/enso-forecast.css">
+  <script defer src="../assets/vendor/jszip.min.js"></script>
+  <script defer src="../assets/forecast-data.js"></script>
+  <script defer src="../assets/enso-forecast.js"></script>
+  <link rel="alternate" hreflang="zh-CN" href="../enso-forecast.html">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="wordmark forecast-wordmark" href="./index.html#system" lang="en">FGOALS-g3-CFS1.0</a>
+      <nav class="navigation forecast-navigation" aria-label="Site navigation">
+        <a href="./index.html#system">Back to System Overview</a>
+      </nav>
+      <nav class="language-switch" aria-label="Language">
+        <a href="../enso-forecast.html" lang="zh-CN" hreflang="zh-CN" data-forecast-language>中文</a>
+        <span lang="en" aria-current="true">English</span>
+      </nav>
+    </div>
+  </header>
+  <main class="container forecast-page" id="main">
+    <div class="forecast-intro">
+      <h1>Real-Time ENSO Forecasts</h1>
+      <p>Select an initialization date to view the FGOALS-g3-CFS1.0 ensemble forecast of the Niño3.4 index. The chart shows observations for the 7 months before initialization and forecasts for 13 months starting with the initialization month.</p>
+    </div>
+
+    <form class="forecast-query" id="forecast-query">
+      <div class="query-field">
+        <label for="forecast-year">Initialization year</label>
+        <input id="forecast-year" name="year" type="number" min="1901" max="9998" step="1" value="2000" required>
+      </div>
+      <div class="query-field">
+        <label for="forecast-month">Initialization month</label>
+        <select id="forecast-month" name="month">
+          <option value="01">January</option><option value="02">February</option>
+          <option value="03">March</option><option value="04">April</option>
+          <option value="05">May</option><option value="06">June</option>
+          <option value="07">July</option><option value="08">August</option>
+          <option value="09">September</option><option value="10">October</option>
+          <option value="11">November</option><option value="12">December</option>
+        </select>
+      </div>
+      <button type="submit">Show forecast</button>
+    </form>
+    <p class="forecast-status" id="forecast-status" role="status">Loading forecast data…</p>
+    <noscript><p>Enable JavaScript to view forecasts and the data table.</p></noscript>
+
+    <section class="forecast-result" id="forecast-result" aria-labelledby="forecast-title" hidden>
+      <div class="forecast-result-heading">
+        <h2 id="forecast-title">Niño3.4 Index Forecast</h2>
+        <p id="forecast-count"></p>
+      </div>
+      <ul class="forecast-legend" aria-label="Chart legend">
+        <li><span class="legend-observed" aria-hidden="true"></span>Observations</li>
+        <li><span class="legend-member" aria-hidden="true"></span>Ensemble members</li>
+        <li><span class="legend-mean" aria-hidden="true"></span>Ensemble mean</li>
+      </ul>
+      <canvas id="forecast-chart" width="1000" height="410" role="img" aria-labelledby="forecast-title" aria-describedby="forecast-count">
+        See the monthly data table below for the plotted values.
+      </canvas>
+      <details class="forecast-values" id="forecast-values">
+        <summary>View monthly data</summary>
+        <p class="forecast-table-hint">Scroll horizontally to see all ensemble members.</p>
+        <div class="forecast-scroll" role="region" aria-label="Monthly data table, scrolls horizontally" tabindex="0">
+          <table id="forecast-table" aria-label="Monthly Niño3.4 index observations and ensemble forecasts in °C"></table>
+        </div>
+      </details>
+    </section>
+
+    <section class="forecast-data-notes" aria-labelledby="forecast-data-title">
+      <h2 id="forecast-data-title">Data Sources</h2>
+      <p><strong>Observations</strong> · <a href="https://www.metoffice.gov.uk/hadobs/hadisst/">HadISST</a>, with a 1991–2020 climatological baseline.</p>
+      <p><strong>Forecasts</strong> · FGOALS-g3-CFS1.0, with a 1991–2020 climatological baseline. Ensemble size may vary by initialization date.</p>
+    </section>
+  </main>
+  <footer class="container footer forecast-footer">
+    <p class="forecast-footer-note">The real-time ENSO forecasts on this page are provided for reference. For data requests or research collaborations, please email <a href="mailto:lihq_enso@163.com">lihq_enso@163.com</a>.</p>
+    <a class="site-qr" href="https://lihq-enso.group/en/enso-forecast.html">
+      <img src="../assets/enso-forecast-en-qr.png" width="328" height="328" alt="">
+      <span>Scan for the English forecast</span>
+    </a>
+  </footer>
+</body>
+</html>

@@ -3,6 +3,7 @@
   "buildCommand": "node scripts/build-site.mjs",
   "outputDirectory": "./dist",
   "nodeVersion": "22.21.1",
+  "rewrites": [{ "source": "/en/", "destination": "/en/index.html" }],
   "headers": [
     {
       "source": "/",
@@ -14,6 +15,18 @@
     },
     {
       "source": "/enso-forecast.html",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/en/",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/en/index.html",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/en/enso-forecast.html",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     }
   ]

@@ -9,6 +9,8 @@
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: 0;
 }
+.forecast-navigation { margin-inline-start: auto; }
+.forecast-navigation + .language-switch { margin-inline-start: 0; }
 .forecast-navigation a {
   padding-inline: .7rem;
   border-radius: .35rem;
@@ -142,4 +144,9 @@
 
 @media (max-width: 30rem) {
   .forecast-footer { flex-wrap: wrap; }
+}
+
+@media (max-width: 45rem) {
+  .forecast-navigation + .language-switch { margin-inline-start: auto; }
+  .forecast-wordmark { font-size: 1.05rem; }
 }

@@ -7,17 +7,17 @@ import { buildCatalog } from "./build-enso-catalog.mjs";
 const root = await realpath(fileURLToPath(new URL("../", import.meta.url)));
 const output = join(root, "dist");
 const staging = await mkdtemp(join(root, ".site-build-"));
-const assetReference = /\b(href|src)="(\.\/assets\/(?:[\w-]+\/)*[\w.-]+\.(?:css|js))(?:\?[^"]*)?"/g;
+const assetReference = /\b(href|src)="(\.\.?\/)(assets\/(?:[\w-]+\/)*[\w.-]+\.(?:css|js))(?:\?[^"]*)?"/g;
 const versionedAssets = new Map();
 
 try {
   await cp(join(root, "public"), staging, { recursive: true });
   await buildCatalog(join(staging, "data", "enso"));
 
-  for (const page of ["index.html", "enso-forecast.html"]) {
+  for (const page of ["index.html", "enso-forecast.html", "en/index.html", "en/enso-forecast.html"]) {
     const pagePath = join(staging, page);
     const html = await readFile(pagePath, "utf8");
-    for (const [, , asset] of html.matchAll(assetReference)) {
+    for (const [, , , asset] of html.matchAll(assetReference)) {
       if (versionedAssets.has(asset)) continue;
       const contents = await readFile(join(staging, asset));
       const hash = createHash("sha256").update(contents).digest("hex").slice(0, 16);
@@ -26,8 +26,8 @@ try {
       await writeFile(join(staging, versioned), contents);
       versionedAssets.set(asset, versioned);
     }
-    await writeFile(pagePath, html.replace(assetReference, (_, attribute, asset) =>
-      `${attribute}="${versionedAssets.get(asset)}"`), "utf8");
+    await writeFile(pagePath, html.replace(assetReference, (_, attribute, prefix, asset) =>
+      `${attribute}="${prefix}${versionedAssets.get(asset)}"`), "utf8");
   }
 
   const existingOutput = await lstat(output).catch(error => {

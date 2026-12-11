@@ -78,6 +78,32 @@ section[id] { scroll-margin-top: 1.25rem; }
 }
 .navigation a:hover, .footer a:hover { text-decoration: underline; }
 
+.language-switch {
+  display: flex;
+  flex: none;
+  align-self: center;
+  margin-inline-start: auto;
+  border: 1px solid #ffffff80;
+  border-radius: .4rem;
+  font-size: .875rem;
+  line-height: 1.2;
+}
+.language-switch a, .language-switch span {
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: .35rem .5rem;
+  white-space: nowrap;
+}
+.language-switch a { text-decoration: none; }
+.language-switch a:hover { text-decoration: underline; }
+.language-switch [aria-current] {
+  border-radius: .32rem;
+  background: #fff;
+  color: var(--masthead-blue);
+  font-weight: 700;
+}
+
 h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -.02em; }
 .footer {
   display: flex;
@@ -116,7 +142,7 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
 @media (max-width: 45rem) {
   .container { width: calc(100% - 2rem); }
   .masthead-inner { flex-wrap: wrap; min-height: auto; gap: .48rem; padding-block: .82rem .55rem; }
-  .navigation { width: 100%; }
+  .navigation { order: 1; width: 100%; }
   .navigation a { font-size: .875rem; }
 }
 
@@ -290,6 +316,12 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
   gap: 1rem;
   margin-top: 1.25rem;
 }
+.forecast-figures figure { margin: 0; }
+.forecast-figures figcaption {
+  margin-top: .25rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
 .forecast-figures img {
   display: block;
   width: 100%;
@@ -299,7 +331,7 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
 
 @media (max-width: 64rem) {
   .homepage .masthead-inner { flex-wrap: wrap; padding-top: .2rem; }
-  .homepage .homepage-tabs { width: 100%; }
+  .homepage .homepage-tabs { order: 1; width: 100%; }
   .homepage .wordmark { padding-block: .6rem .25rem; }
 }
 
@@ -316,6 +348,7 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
   .education-list h3 + p { grid-column: auto; }
 }
   </style>
+  <link rel="alternate" hreflang="en" href="./public/en/index.html">
 </head>
 <body class="homepage" id="top">
   <a class="skip-link" href="#main">跳转到正文</a>
@@ -327,6 +360,10 @@ h2 { font: 700 clamp(1.85rem, 3vw, 2.75rem)/1.25 var(--serif); letter-spacing: -
         <a href="#projects"><span>科研项目</span><span lang="en">Projects</span></a>
         <a href="#works"><span>论文发表</span><span lang="en">Publications</span></a>
         <a href="#system"><span>ENSO实时预测</span><span lang="en">ENSO Forecast</span></a>
+      </nav>
+      <nav class="language-switch" aria-label="语言">
+        <span lang="zh-CN" aria-current="true">中文</span>
+        <a href="./public/en/index.html" lang="en" hreflang="en">English</a>
       </nav>
     </div>
   </header>

@@ -10,6 +10,8 @@
 
 论文按正式卷期年份倒序排列，采用APA第7版期刊论文格式。
 
+中英文首页位于 `public/index.html` 和 `public/en/index.html`，预测页位于 `public/enso-forecast.html` 和 `public/en/enso-forecast.html`。两种语言共用 `public/assets/` 中的样式和绘图代码，以及 `public/data/enso/` 中的观测与预测数据。
+
 ## ENSO实时预测数据
 
 从首页的FGOALS-g3-CFS1.0板块进入查询页。页面默认显示数据目录中起报年月最新的一期。每次查询从起报月算作第1个预测月，集合平均由所有成员按月等权计算。目录没有预测表时，页面显示2000年1月的演示曲线。
